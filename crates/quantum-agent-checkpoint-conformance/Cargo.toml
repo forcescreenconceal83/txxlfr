@@ -1,0 +1,20 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "quantum-agent-checkpoint-conformance"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Conformance tests for Quantum Agent checkpoint implementations"
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+quantum-agent-checkpoint = { workspace = true }
+serde_json = { workspace = true }
+indexmap = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+tokio = { workspace = true, features = ["rt"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

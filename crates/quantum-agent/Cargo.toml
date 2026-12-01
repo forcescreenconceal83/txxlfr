@@ -1,0 +1,43 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "quantum-agent"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Stateful graph and agent runtime for Rust"
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+quantum-agent-checkpoint = { workspace = true }
+quantum-agent-derive = { workspace = true }
+quantum-agent-sdk = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+indexmap = { workspace = true, features = ["serde"] }
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+uuid = { workspace = true, features = ["v4", "v7"] }
+tokio = { workspace = true, features = ["rt", "rt-multi-thread", "time", "macros", "sync"] }
+rustc-hash = "2"
+futures-util = { version = "0.3", optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"], optional = true }
+
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+tokio-postgres = "0.7"
+rusqlite = { version = "0.37", features = ["bundled"] }
+quantum-agent-checkpoint-sqlite = { workspace = true }
+quantum-agent-checkpoint-postgres = { workspace = true }
+
+[features]
+default = []
+redis = ["quantum-agent-checkpoint/redis"]
+mermaid-png = ["dep:reqwest", "reqwest/rustls"]
+remote = ["dep:quantum-agent-sdk", "dep:futures-util"]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

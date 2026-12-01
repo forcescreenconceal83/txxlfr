@@ -1,0 +1,41 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "quantum-agent-llm"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Chat models, messages, tools, and graph nodes for Quantum Agent"
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+quantum-agent = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+indexmap = { workspace = true, features = ["serde"] }
+uuid = { workspace = true, features = ["v4", "v7"] }
+tokio = { workspace = true, features = ["rt", "time", "sync"] }
+schemars = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"], optional = true }
+rustls-platform-verifier = { version = "0.7", optional = true }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "stream"], optional = true }
+futures = { workspace = true, optional = true }
+
+[dev-dependencies]
+quantum-agent-checkpoint-sqlite = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+[features]
+default = []
+http = ["dep:reqwest", "dep:futures", "dep:rustls", "dep:rustls-platform-verifier"]
+openai = ["http"]
+anthropic = ["http"]
+gateway = ["openai", "anthropic"]
+
+[[example]]
+name = "gateway"
+required-features = ["gateway"]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

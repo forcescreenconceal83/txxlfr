@@ -1,0 +1,7 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+human: What is the weather in Seoul?
+ai: get_weather({"city":"Seoul"})
+tool: It is always sunny in Seoul.
+ai: It is sunny in Seoul.
+human: Which city did I ask about?
+ai: You asked about Seoul.

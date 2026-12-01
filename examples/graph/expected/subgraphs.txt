@@ -1,0 +1,4 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+plan: read about rust
+summary: notes for 'read about rust'
+parent checkpoint values: {"topic":"rust","plan":"read about rust","summary":"notes for 'read about rust'"}

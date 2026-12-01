@@ -1,0 +1,29 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "quantum-agent-checkpoint-sqlite"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "SQLite checkpoints, stores, and node caches for Quantum Agent"
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+quantum-agent-checkpoint = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+indexmap = { workspace = true, features = ["serde"] }
+rmp = "0.8"
+rmpv = "1"
+rmp-serde = "1"
+tokio = { workspace = true, features = ["rt", "sync"] }
+rusqlite = { version = "0.37", features = ["bundled", "functions"] }
+
+[dev-dependencies]
+quantum-agent-checkpoint-conformance = { workspace = true }
+# `hooks`: the saver tests count commits (`commit_hook`)
+rusqlite = { version = "0.37", features = ["bundled", "functions", "hooks"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

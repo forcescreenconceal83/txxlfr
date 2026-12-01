@@ -1,0 +1,8 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+values: {"topic":"ice cream"}
+custom: {"status":"refining the topic"}
+updates: {"refine_topic":{"topic":"ice cream and cats"}}
+values: {"topic":"ice cream and cats"}
+updates: {"generate_joke":{"joke":"Why did the ice cream go to school? To get a sundae education."}}
+values: {"topic":"ice cream and cats","joke":"Why did the ice cream go to school? To get a sundae education."}
+messages: Why| |did| |the| |ice| |cream| |go| |to| |school?| |To| |get| |a| |sundae| |education.

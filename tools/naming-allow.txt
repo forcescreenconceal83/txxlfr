@@ -1,0 +1,6 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+deepagents_parent
+deepagents_notification
+_deepagents_forked_context
+StoreBackend must be used inside a LangGraph graph execution (e.g. via create_deep_agent)
+langgraph_node
